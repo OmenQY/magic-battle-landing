@@ -1,0 +1,1894 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Магическая битва — интерактивный лендинг</title>
+    <meta
+      name="description"
+      content="Интерактивный фан-лендинг по мотивам Jujutsu Kaisen: проклятая энергия, ростер, расширение территории и дуэль на три раунда."
+    />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Магическая битва — интерактивный лендинг" />
+    <meta
+      property="og:description"
+      content="Проклятая энергия не прощает. Ростер, расширение территории и дуэль на три раунда."
+    />
+    <meta property="og:image" content="img/gojo-close.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- canonical/og:url подставить при деплое: домен ещё не известен -->
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Sans+JP:wght@700&family=Unbounded:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="assets/index-DTcrnkiK.js"></script>
+    <link rel="stylesheet" crossorigin href="assets/index-DNJHBwhp.css">
+  </head>
+  <body class="on-ink">
+    <a class="skip-link" href="#main">К содержанию</a>
+
+    <div class="scroll-progress" aria-hidden="true">
+      <span class="scroll-progress__bar" data-progress></span>
+    </div>
+
+    <header class="site-header" data-header>
+      <a class="site-header__brand" href="#hero">
+        <span class="site-header__sigil" aria-hidden="true">呪</span>
+        <span>Magic Battle</span>
+      </a>
+      <nav class="site-header__nav" aria-label="Разделы страницы">
+        <a href="#roster">Ростер</a>
+        <a href="#domain">Домен</a>
+        <a href="#battle">Дуэль</a>
+        <a href="#gallery">Галерея</a>
+      </nav>
+      <button class="sound-toggle" type="button" aria-pressed="false" data-sound-toggle>
+        <span aria-hidden="true">♪</span>
+        <span class="sr-only">Звук</span>
+      </button>
+    </header>
+
+    <main id="main">
+<!-- hero -->
+<noscript>
+  <style>[data-reveal]{opacity:1;filter:none;transform:none}</style>
+</noscript>
+
+<section class="section hero" id="hero" aria-labelledby="hero-title">
+  <div class="hero__backdrop" aria-hidden="true">
+    <span class="hero__aura hero__aura--red"></span>
+    <span class="hero__aura hero__aura--blue"></span>
+    <span class="hero__kanji" lang="ja">呪</span>
+    <span class="hero__grid-lines"></span>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__top">
+      <p class="hero__kicker">
+        <span class="hero__jp" lang="ja">呪術廻戦</span>
+        <span class="hero__kicker-dot" aria-hidden="true">·</span>
+        <span>fan-made</span>
+      </p>
+      <p class="hero__meta" aria-hidden="true">CURSED ENERGY / 2026</p>
+    </div>
+
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__line"><span>МАГИЧЕСКАЯ</span></span>
+      <span class="hero__line hero__line--alt"><span>БИТВА</span></span>
+    </h1>
+
+    <div class="hero__body">
+      <div class="hero__copy">
+        <p class="hero__lead">
+          Проклятая энергия не прощает. Здесь решают не техники, а воля.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary hero__cta" href="#battle">
+            <span>Вступить в дуэль</span>
+            <span class="hero__cta-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost hero__cta" href="#roster">Смотреть ростер</a>
+        </div>
+
+        <ul class="hero__badges" aria-label="О проекте">
+          <li class="tag tag--red">16+</li>
+          <li class="tag">2 сезона</li>
+          <li class="tag">арт: fan-made</li>
+        </ul>
+      </div>
+
+      <figure class="hero__poster" data-parallax="0.15">
+        <div class="hero__poster-tilt" data-hero-tilt>
+          <div class="hero__poster-frame">
+            <picture>
+              <source srcset="img/gojo-close.avif" type="image/avif" />
+              <img
+                src="img/gojo-close.jpg"
+                alt="Сатору Годзё — постер"
+                width="736"
+                height="921"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+            <span class="hero__poster-sigil" aria-hidden="true">呪</span>
+            <span class="hero__poster-latin" aria-hidden="true">GOJO<br />SATORU</span>
+          </div>
+        </div>
+        <figcaption class="hero__caption">
+          <span>01 / 07</span>
+          <span>Сатору Годзё</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#roster">
+    <span class="hero__scroll-label">Листай вниз</span>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
+</section>
+
+<!-- ticker -->
+<section class="ticker" id="ticker" aria-label="Манифест: проклятая энергия не прощает">
+  <div class="ticker__bar" data-ticker>
+    <div class="ticker__track">
+      <div class="ticker__group" aria-hidden="true">
+        <span class="ticker__item">Проклятая энергия не прощает</span>
+        <span class="ticker__star" aria-hidden="true">✦</span>
+        <span class="ticker__item ticker__item--outline">Расширение территории</span>
+        <span class="ticker__star" aria-hidden="true">✦</span>
+        <span class="ticker__item">Сильнейший</span>
+        <span class="ticker__star" aria-hidden="true">✦</span>
+        <span class="ticker__item ticker__item--outline">Домен: Бесконечность</span>
+        <span class="ticker__star" aria-hidden="true">✦</span>
+      </div>
+      <div class="ticker__group" aria-hidden="true">
+        <span class="ticker__item">Проклятая энергия не прощает</span>
+        <span class="ticker__star" aria-hidden="true">✦</span>
+        <span class="ticker__item ticker__item--outline">Расширение территории</span>
+        <span class="ticker__star" aria-hidden="true">✦</span>
+        <span class="ticker__item">Сильнейший</span>
+        <span class="ticker__star" aria-hidden="true">✦</span>
+        <span class="ticker__item ticker__item--outline">Домен: Бесконечность</span>
+        <span class="ticker__star" aria-hidden="true">✦</span>
+      </div>
+    </div>
+  </div>
+  <p class="sr-only">
+    Проклятая энергия не прощает. Расширение территории. Сильнейший. Домен: Бесконечность.
+  </p>
+</section>
+
+<!-- roster -->
+<section class="section roster" id="roster" aria-labelledby="roster-title">
+  <span class="roster__grain" aria-hidden="true"></span>
+
+  <div class="container roster__inner">
+    <header class="roster__head" data-reveal>
+      <div class="roster__heading">
+        <p class="roster__kicker">
+          <span>03 / 09</span>
+          <span aria-hidden="true">/</span>
+          <span>Кто сражается</span>
+        </p>
+        <h2 class="roster__title" id="roster-title">
+          РОСТЕР<span class="roster__title-mark" aria-hidden="true">✦</span>
+        </h2>
+      </div>
+      <p class="roster__intro">
+        Семь имён, семь техник и ни одного честного шанса. Выбери, за кем смотреть, —
+        остальное решит воля.
+      </p>
+    </header>
+
+    <div class="roster__controls" data-reveal>
+      <div class="roster__filters" role="group" aria-label="Фильтр персонажей">
+        <button
+          class="roster__chip is-active"
+          type="button"
+          data-filter="all"
+          aria-pressed="true"
+          aria-controls="roster-grid"
+        >
+          Все <span class="roster__chip-count" aria-hidden="true">7</span>
+        </button>
+        <button
+          class="roster__chip"
+          type="button"
+          data-filter="student"
+          aria-pressed="false"
+          aria-controls="roster-grid"
+        >
+          Ученики <span class="roster__chip-count" aria-hidden="true">4</span>
+        </button>
+        <button
+          class="roster__chip"
+          type="button"
+          data-filter="mentor"
+          aria-pressed="false"
+          aria-controls="roster-grid"
+        >
+          Наставники <span class="roster__chip-count" aria-hidden="true">2</span>
+        </button>
+        <button
+          class="roster__chip"
+          type="button"
+          data-filter="antagonist"
+          aria-pressed="false"
+          aria-controls="roster-grid"
+        >
+          Антагонисты <span class="roster__chip-count" aria-hidden="true">1</span>
+        </button>
+      </div>
+      <p class="roster__count" data-roster-count aria-live="polite">Показано 7 из 7</p>
+    </div>
+
+    <div
+      class="roster__grid"
+      id="roster-grid"
+      data-roster-grid
+      data-reveal
+    >
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="hero"
+        data-accent="blue"
+        tabindex="0"
+        aria-label="Сатору Годзё. Техника «Бесконечность». Сила 10, скорость 9, контроль 10 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">01</span>
+          <span class="roster__role">Наставник</span>
+          <picture>
+            <source srcset="img/gojo-close.avif" type="image/avif" />
+            <img
+              src="img/gojo-close.jpg"
+              alt="Сатору Годзё"
+              width="736"
+              height="921"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">GOJO SATORU</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Сатору Годзё</h3>
+          <p class="roster__technique"><span>Техника</span> Бесконечность</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 10 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">10</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 1"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 9 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">9</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.9"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 10 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">10</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 1"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="student"
+        data-accent="red"
+        tabindex="0"
+        aria-label="Юдзи Итадори. Техника «Расщепляющий кулак». Сила 8, скорость 7, контроль 5 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">02</span>
+          <span class="roster__role">Ученик</span>
+          <picture>
+            <source srcset="img/itadori-smile.avif" type="image/avif" />
+            <img
+              src="img/itadori-smile.jpg"
+              alt="Юдзи Итадори"
+              width="736"
+              height="1308"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">YUJI ITADORI</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Юдзи Итадори</h3>
+          <p class="roster__technique"><span>Техника</span> Расщепляющий кулак</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 8 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">8</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.8"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 7 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">7</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.7"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 5 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">5</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.5"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="student"
+        data-accent="red"
+        tabindex="0"
+        aria-label="Мегуми Фушигуро. Техника «Десять теней». Сила 6, скорость 7, контроль 9 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">03</span>
+          <span class="roster__role">Ученик</span>
+          <picture>
+            <source srcset="img/megumi.avif" type="image/avif" />
+            <img
+              src="img/megumi.jpg"
+              alt="Мегуми Фушигуро"
+              width="736"
+              height="1308"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">MEGUMI FUSHIGURO</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Мегуми Фушигуро</h3>
+          <p class="roster__technique"><span>Техника</span> Десять теней</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 6 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">6</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.6"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 7 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">7</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.7"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 9 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">9</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.9"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="student"
+        data-accent="mustard"
+        tabindex="0"
+        aria-label="Нобара Кугисаки. Техника «Соломенная кукла». Сила 5, скорость 6, контроль 7 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">04</span>
+          <span class="roster__role">Ученица</span>
+          <picture>
+            <source srcset="img/nobara.avif" type="image/avif" />
+            <img
+              src="img/nobara.jpg"
+              alt="Нобара Кугисаки"
+              width="675"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">NOBARA KUGISAKI</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Нобара Кугисаки</h3>
+          <p class="roster__technique"><span>Техника</span> Соломенная кукла</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 5 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">5</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.5"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 6 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">6</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.6"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 7 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">7</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.7"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="mentor"
+        data-accent="red"
+        tabindex="0"
+        aria-label="Кэнто Нанами. Техника «Соотношение 7:3». Сила 7, скорость 6, контроль 9 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">05</span>
+          <span class="roster__role">Наставник</span>
+          <picture>
+            <source srcset="img/nanami-coat.avif" type="image/avif" />
+            <img
+              src="img/nanami-coat.jpg"
+              alt="Кэнто Нанами"
+              width="736"
+              height="1308"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">KENTO NANAMI</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Кэнто Нанами</h3>
+          <p class="roster__technique"><span>Техника</span> Соотношение 7:3</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 7 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">7</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.7"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 6 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">6</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.6"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 9 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">9</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.9"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="student"
+        data-accent="blue"
+        tabindex="0"
+        aria-label="Тогэ Инумаки. Техника «Проклятая речь». Сила 4, скорость 7, контроль 8 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">06</span>
+          <span class="roster__role">Ученик</span>
+          <picture>
+            <source srcset="img/inumaki.avif" type="image/avif" />
+            <img
+              src="img/inumaki.jpg"
+              alt="Тогэ Инумаки"
+              width="736"
+              height="921"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">TOGE INUMAKI</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Тогэ Инумаки</h3>
+          <p class="roster__technique"><span>Техника</span> Проклятая речь</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 4 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">4</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.4"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 7 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">7</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.7"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 8 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">8</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.8"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="antagonist"
+        data-accent="acid"
+        tabindex="0"
+        aria-label="Сугуру Гэто. Техника «Проклятые духи». Сила 8, скорость 8, контроль 9 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">07</span>
+          <span class="roster__role">Антагонист</span>
+          <picture>
+            <source srcset="img/geto-yellow.avif" type="image/avif" />
+            <img
+              src="img/geto-yellow.jpg"
+              alt="Сугуру Гэто"
+              width="736"
+              height="915"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">SUGURU GETO</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Сугуру Гэто</h3>
+          <p class="roster__technique"><span>Техника</span> Проклятые духи</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 8 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">8</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.8"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 8 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">8</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.8"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 9 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">9</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.9"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <p class="roster__swipe" aria-hidden="true">Свайп <span>→</span></p>
+  </div>
+</section>
+
+<!-- domain -->
+<!-- 04-domain: sticky-сцена расширения территории. Без JS — статичный кадр с текстом. -->
+<section class="section domain" id="domain" aria-labelledby="domain-title">
+  <div class="domain__track" data-domain-track>
+    <div class="domain__stage" data-domain-stage>
+      <div class="domain__atmosphere" aria-hidden="true">
+        <span class="domain__ring"></span>
+        <span class="domain__ring domain__ring--inner"></span>
+        <span class="domain__grid"></span>
+        <span class="domain__particle" style="--x: 6%; --y: 22%; --s: 5px; --d: 26s; --delay: -4s; --c: #f4efe6"></span>
+        <span class="domain__particle" style="--x: 14%; --y: 68%; --s: 3px; --d: 19s; --delay: -11s; --c: #57e3f2"></span>
+        <span class="domain__particle" style="--x: 22%; --y: 40%; --s: 4px; --d: 31s; --delay: -7s; --c: #f4efe6"></span>
+        <span class="domain__particle" style="--x: 29%; --y: 84%; --s: 3px; --d: 23s; --delay: -2s; --c: #f4efe6"></span>
+        <span class="domain__particle" style="--x: 36%; --y: 14%; --s: 6px; --d: 34s; --delay: -14s; --c: #57e3f2"></span>
+        <span class="domain__particle" style="--x: 43%; --y: 56%; --s: 3px; --d: 21s; --delay: -9s; --c: #f4efe6"></span>
+        <span class="domain__particle" style="--x: 51%; --y: 30%; --s: 4px; --d: 28s; --delay: -5s; --c: #d81e1e"></span>
+        <span class="domain__particle" style="--x: 57%; --y: 76%; --s: 3px; --d: 24s; --delay: -16s; --c: #f4efe6"></span>
+        <span class="domain__particle" style="--x: 64%; --y: 48%; --s: 5px; --d: 36s; --delay: -12s; --c: #57e3f2"></span>
+        <span class="domain__particle" style="--x: 70%; --y: 18%; --s: 3px; --d: 22s; --delay: -6s; --c: #f4efe6"></span>
+        <span class="domain__particle" style="--x: 76%; --y: 64%; --s: 4px; --d: 30s; --delay: -18s; --c: #d81e1e"></span>
+        <span class="domain__particle" style="--x: 82%; --y: 36%; --s: 3px; --d: 20s; --delay: -3s; --c: #f4efe6"></span>
+        <span class="domain__particle" style="--x: 88%; --y: 80%; --s: 6px; --d: 33s; --delay: -10s; --c: #57e3f2"></span>
+        <span class="domain__particle" style="--x: 93%; --y: 24%; --s: 4px; --d: 27s; --delay: -15s; --c: #f4efe6"></span>
+        <span class="domain__particle" style="--x: 9%; --y: 88%; --s: 3px; --d: 25s; --delay: -8s; --c: #f4efe6"></span>
+        <span class="domain__particle" style="--x: 47%; --y: 92%; --s: 4px; --d: 32s; --delay: -1s; --c: #57e3f2"></span>
+        <span class="domain__particle" style="--x: 68%; --y: 90%; --s: 3px; --d: 18s; --delay: -13s; --c: #f4efe6"></span>
+        <span class="domain__particle" style="--x: 97%; --y: 58%; --s: 4px; --d: 29s; --delay: -17s; --c: #d81e1e"></span>
+      </div>
+
+      <figure class="domain__poster" data-domain-poster>
+        <picture>
+          <source type="image/avif" srcset="img/gojo-full.avif" />
+          <img
+            src="img/gojo-full.jpg"
+            alt="Иллюстрация: Сатору Годзё, работа автора неизвестен"
+            width="736"
+            height="1338"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </figure>
+
+      <p class="domain__kanji" lang="ja" aria-hidden="true">無量空処</p>
+      <span class="domain__index" aria-hidden="true">04</span>
+      <div class="domain__veil" aria-hidden="true"></div>
+
+      <div class="domain__content">
+        <p class="domain__kicker"><span class="domain__kicker-dot" aria-hidden="true"></span>04 / Расширение территории</p>
+        <p class="domain__label">Домен: Бесконечная пустота</p>
+        <h2 class="domain__title" id="domain-title">Расширение территории</h2>
+        <p class="domain__lore">
+          Годзё раскрывает домен — и пространство теряет смысл. Внутри нет времени, нет направления,
+          нет выхода.
+        </p>
+        <ol class="domain__lines">
+          <li class="domain__line" data-domain-line>
+            <span class="domain__line-index" aria-hidden="true">01</span>
+            <span class="domain__line-text">Ты не можешь двигаться</span>
+          </li>
+          <li class="domain__line" data-domain-line>
+            <span class="domain__line-index" aria-hidden="true">02</span>
+            <span class="domain__line-text">Ты не можешь атаковать</span>
+          </li>
+          <li class="domain__line" data-domain-line>
+            <span class="domain__line-index" aria-hidden="true">03</span>
+            <span class="domain__line-text">Ты не можешь умереть</span>
+          </li>
+        </ol>
+        <p class="domain__hint" aria-hidden="true">Листай — домен раскрывается</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- techniques -->
+<!-- 05-techniques: четыре техники из data/characters.json. Аккордеон работает и без JS (панели раскрыты). -->
+<section class="section techniques" id="techniques" aria-labelledby="techniques-title">
+  <span class="techniques__glyph" aria-hidden="true" lang="ja">術</span>
+  <span class="techniques__index" aria-hidden="true">05</span>
+
+  <div class="container techniques__inner">
+    <header class="techniques__head">
+      <div class="techniques__head-main">
+        <p class="techniques__kicker">
+          <span class="techniques__kicker-dot" aria-hidden="true"></span>05 / Техники
+        </p>
+        <h2 class="techniques__title" id="techniques-title">Техники</h2>
+        <p class="techniques__lead">
+          Четыре техники, одна шкала энергии. Выбери, чем бить, — и следи за ценой: CE не бесконечна.
+        </p>
+      </div>
+      <p class="techniques__note">
+        <span class="techniques__note-value">100 CE</span> на бой. Кулак возвращает <span class="techniques__note-value">8 CE</span>.
+      </p>
+    </header>
+
+    <div class="techniques__grid" data-reveal-group>
+      <article class="tech-card" data-tech="red" data-reveal>
+        <span class="tech-card__stripe" aria-hidden="true"></span>
+        <div class="tech-card__top">
+          <span class="tech-card__index" aria-hidden="true">01</span>
+          <span class="tech-card__sigil" lang="ja" aria-hidden="true">赤</span>
+        </div>
+        <h3 class="tech-card__title">
+          <button
+            class="tech-card__toggle"
+            id="tech-toggle-red"
+            type="button"
+            aria-expanded="true"
+            aria-controls="tech-panel-red"
+            data-tech-toggle
+          >
+            <span class="tech-card__name">Красный</span>
+            <span class="tech-card__chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <p class="tech-card__teaser">
+          <span data-tech-damage>18–26</span> урона · <span data-tech-cost>20</span> CE
+        </p>
+        <div class="tech-card__panel" id="tech-panel-red" role="region" aria-labelledby="tech-toggle-red">
+          <dl class="tech-card__stats">
+            <div class="tech-card__stat">
+              <dt>Урон</dt>
+              <dd data-tech-damage>18–26</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Цена</dt>
+              <dd><span data-tech-cost>20</span> CE</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Раунд</dt>
+              <dd data-tech-round>с 1-го</dd>
+            </div>
+          </dl>
+          <p class="tech-card__note" data-tech-note>Отбрасывает. В третьем раунде +10% к урону.</p>
+          <button class="tech-card__pick" type="button" data-tech-pick="red">Выбрать для дуэли</button>
+        </div>
+      </article>
+
+      <article class="tech-card" data-tech="blue" data-reveal>
+        <span class="tech-card__stripe" aria-hidden="true"></span>
+        <div class="tech-card__top">
+          <span class="tech-card__index" aria-hidden="true">02</span>
+          <span class="tech-card__sigil" lang="ja" aria-hidden="true">青</span>
+        </div>
+        <h3 class="tech-card__title">
+          <button
+            class="tech-card__toggle"
+            id="tech-toggle-blue"
+            type="button"
+            aria-expanded="true"
+            aria-controls="tech-panel-blue"
+            data-tech-toggle
+          >
+            <span class="tech-card__name">Синий</span>
+            <span class="tech-card__chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <p class="tech-card__teaser">
+          <span data-tech-damage>12–18</span> урона · <span data-tech-cost>12</span> CE
+        </p>
+        <div class="tech-card__panel" id="tech-panel-blue" role="region" aria-labelledby="tech-toggle-blue">
+          <dl class="tech-card__stats">
+            <div class="tech-card__stat">
+              <dt>Урон</dt>
+              <dd data-tech-damage>12–18</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Цена</dt>
+              <dd><span data-tech-cost>12</span> CE</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Раунд</dt>
+              <dd data-tech-round>с 1-го</dd>
+            </div>
+          </dl>
+          <p class="tech-card__note" data-tech-note>Притягивает и не промахивается.</p>
+          <button class="tech-card__pick" type="button" data-tech-pick="blue">Выбрать для дуэли</button>
+        </div>
+      </article>
+
+      <article class="tech-card tech-card--locked" data-tech="purple" data-reveal>
+        <span class="tech-card__stripe" aria-hidden="true"></span>
+        <div class="tech-card__top">
+          <span class="tech-card__index" aria-hidden="true">03</span>
+          <span class="tech-card__sigil" lang="ja" aria-hidden="true">紫</span>
+          <span class="tech-card__badge">со 2 раунда</span>
+        </div>
+        <h3 class="tech-card__title">
+          <button
+            class="tech-card__toggle"
+            id="tech-toggle-purple"
+            type="button"
+            aria-expanded="true"
+            aria-controls="tech-panel-purple"
+            data-tech-toggle
+          >
+            <span class="tech-card__name">Фиолетовый</span>
+            <span class="tech-card__chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <p class="tech-card__teaser">
+          <span data-tech-damage>34–44</span> урона · <span data-tech-cost>40</span> CE
+        </p>
+        <div class="tech-card__panel" id="tech-panel-purple" role="region" aria-labelledby="tech-toggle-purple">
+          <dl class="tech-card__stats">
+            <div class="tech-card__stat">
+              <dt>Урон</dt>
+              <dd data-tech-damage>34–44</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Цена</dt>
+              <dd><span data-tech-cost>40</span> CE</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Раунд</dt>
+              <dd data-tech-round>со 2-го</dd>
+            </div>
+          </dl>
+          <p class="tech-card__note" data-tech-note>Только со второго раунда. Смешивает два цвета.</p>
+          <button class="tech-card__pick" type="button" data-tech-pick="purple">Выбрать для дуэли</button>
+        </div>
+      </article>
+
+      <article class="tech-card" data-tech="fist" data-reveal>
+        <span class="tech-card__stripe" aria-hidden="true"></span>
+        <div class="tech-card__top">
+          <span class="tech-card__index" aria-hidden="true">04</span>
+          <span class="tech-card__sigil" lang="ja" aria-hidden="true">拳</span>
+        </div>
+        <h3 class="tech-card__title">
+          <button
+            class="tech-card__toggle"
+            id="tech-toggle-fist"
+            type="button"
+            aria-expanded="true"
+            aria-controls="tech-panel-fist"
+            data-tech-toggle
+          >
+            <span class="tech-card__name">Кулак</span>
+            <span class="tech-card__chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <p class="tech-card__teaser">
+          <span data-tech-damage>10–16</span> урона · <span data-tech-cost>0</span> CE
+        </p>
+        <div class="tech-card__panel" id="tech-panel-fist" role="region" aria-labelledby="tech-toggle-fist">
+          <dl class="tech-card__stats">
+            <div class="tech-card__stat">
+              <dt>Урон</dt>
+              <dd data-tech-damage>10–16</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Цена</dt>
+              <dd><span data-tech-cost>0</span> CE</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Раунд</dt>
+              <dd data-tech-round>с 1-го</dd>
+            </div>
+          </dl>
+          <p class="tech-card__note" data-tech-note>Бесплатно и восстанавливает 8 проклятой энергии.</p>
+          <button class="tech-card__pick" type="button" data-tech-pick="fist">Выбрать для дуэли</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- battle -->
+<!-- 06-battle: дуэль Годзё против Гэто на три раунда. Техники и числа собирает battle.ts из данных. -->
+<section class="section battle" id="battle" aria-labelledby="battle-title">
+  <div class="container battle__inner">
+    <header class="battle__head">
+      <div class="battle__head-main">
+        <p class="battle__kicker">
+          <span class="battle__kicker-dot" aria-hidden="true"></span>06 / Дуэль
+        </p>
+        <h2 class="battle__title" id="battle-title">Три раунда</h2>
+        <p class="battle__lead">
+          Годзё против Гэто. По 100 HP и 100 CE. Три раунда — потом считаем, кто остался стоять.
+        </p>
+      </div>
+      <p class="battle__round" aria-live="polite">
+        Раунд <b data-round>1</b> <span aria-hidden="true">/</span> <span class="battle__round-total">3</span>
+      </p>
+    </header>
+
+    <div class="duel" data-duel>
+      <article class="duel__fighter duel__fighter--player" data-fighter="player">
+        <figure class="duel__plate">
+          <picture>
+            <source type="image/avif" srcset="img/gojo-close.avif" />
+            <img
+              src="img/gojo-close.jpg"
+              alt="Иллюстрация: Сатору Годзё, работа Prenku Art"
+              width="736"
+              height="921"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption class="duel__tag">Годзё</figcaption>
+        </figure>
+        <div class="duel__stats">
+          <div class="duel__identity">
+            <h3 class="duel__name">Сатору Годзё</h3>
+            <p class="duel__role">Сильнейший</p>
+          </div>
+          <div class="duel__meter">
+            <div class="duel__meter-head">
+              <span class="duel__meter-label">HP</span>
+              <span class="duel__value" data-hp>100</span>
+            </div>
+            <div
+              class="duel__bar duel__bar--hp"
+              role="progressbar"
+              aria-label="Здоровье Годзё"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+              data-hp-bar
+            >
+              <span class="duel__bar-fill" data-hp-fill></span>
+            </div>
+          </div>
+          <div class="duel__meter">
+            <div class="duel__meter-head">
+              <span class="duel__meter-label">CE</span>
+              <span class="duel__value" data-ce>100</span>
+            </div>
+            <div
+              class="duel__bar duel__bar--ce"
+              role="progressbar"
+              aria-label="Проклятая энергия Годзё"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+              data-ce-bar
+            >
+              <span class="duel__bar-fill" data-ce-fill></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="duel__center">
+        <p class="duel__vs" aria-hidden="true">VS</p>
+        <p class="duel__turn" data-turn aria-live="polite">Раунд 1 · твой ход</p>
+        <p class="duel__round-result" data-round-result></p>
+      </div>
+
+      <article class="duel__fighter duel__fighter--enemy" data-fighter="enemy">
+        <figure class="duel__plate">
+          <picture>
+            <source type="image/avif" srcset="img/geto-yellow.avif" />
+            <img
+              src="img/geto-yellow.jpg"
+              alt="Иллюстрация: Сугуру Гэто, работа Keikw_art"
+              width="736"
+              height="915"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption class="duel__tag">Гэто</figcaption>
+        </figure>
+        <div class="duel__stats">
+          <div class="duel__identity">
+            <h3 class="duel__name">Сугуру Гэто</h3>
+            <p class="duel__role">Проклятые духи</p>
+          </div>
+          <div class="duel__meter">
+            <div class="duel__meter-head">
+              <span class="duel__meter-label">HP</span>
+              <span class="duel__value" data-hp>100</span>
+            </div>
+            <div
+              class="duel__bar duel__bar--hp"
+              role="progressbar"
+              aria-label="Здоровье Гэто"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+              data-hp-bar
+            >
+              <span class="duel__bar-fill" data-hp-fill></span>
+            </div>
+          </div>
+          <div class="duel__meter">
+            <div class="duel__meter-head">
+              <span class="duel__meter-label">CE</span>
+              <span class="duel__value" data-ce>100</span>
+            </div>
+            <div
+              class="duel__bar duel__bar--ce"
+              role="progressbar"
+              aria-label="Проклятая энергия Гэто"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+              data-ce-bar
+            >
+              <span class="duel__bar-fill" data-ce-fill></span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="battle__controls" data-controls>
+      <div class="battle__controls-head">
+        <h3 class="battle__subtitle">Выбери технику</h3>
+        <p class="battle__hint" data-battle-status aria-live="polite">
+          Цена списывается из CE. Фиолетовый доступен со второго раунда.
+        </p>
+      </div>
+      <div class="battle__techs" data-tech-buttons></div>
+      <noscript>
+        <p class="battle__noscript">
+          Дуэль требует JavaScript. Техники: красный — 18–26 урона за 20 CE; синий — 12–18 за 12 CE;
+          фиолетовый — 34–44 за 40 CE, со второго раунда; кулак — 10–16 бесплатно и +8 CE.
+        </p>
+      </noscript>
+    </div>
+
+    <div class="battle__result" data-result hidden>
+      <p class="battle__result-kicker" data-result-kicker>Итог</p>
+      <h3 class="battle__result-title" data-result-title>Домен устоял.</h3>
+      <p class="battle__result-text" data-result-text></p>
+      <p class="battle__rating">Рейтинг <b data-rating>0</b></p>
+      <button class="btn btn--primary battle__retry" type="button" data-restart>Ещё раз</button>
+    </div>
+
+    <div class="battle__logbox">
+      <div class="battle__log-head">
+        <span>Лог боя</span>
+        <span class="battle__log-count" data-log-count aria-hidden="true">01</span>
+      </div>
+      <ol class="battle__log" data-log aria-live="polite" aria-relevant="additions" aria-label="Лог боя">
+        <li>Дуэль началась. Годзё против Гэто.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- story -->
+<!-- 07-story: бумажная редакционная хроника -->
+<section class="section story grain" id="story" aria-labelledby="story-title">
+  <div class="container">
+    <header class="story__head" data-reveal>
+      <div class="story__head-main">
+        <p class="eyebrow story__eyebrow">07 / 09 — хроника</p>
+        <h2 class="h2 story__title" id="story-title">ХРОНИКА<br />ПРОКЛЯТИЙ</h2>
+      </div>
+      <div class="story__head-aside">
+        <p class="story__lead">
+          Пять глав о том, как страх людей стал оружием. Без спойлеров финала — только то,
+          что стоит знать перед дуэлью.
+        </p>
+        <p class="story__meta">Токио · 2018 — наши дни<br />архив Токийского магического колледжа</p>
+      </div>
+    </header>
+
+    <div class="story__layout" data-reveal-group>
+      <div class="story__timeline" data-story-timeline>
+        <span class="story__rail" aria-hidden="true">
+          <span class="story__rail-fill" data-story-rail></span>
+        </span>
+
+        <ol class="story__list" aria-label="Хронология событий">
+          <li class="story__chapter" data-story-chapter data-reveal>
+            <span class="story__num" aria-hidden="true">01</span>
+            <span class="story__dot" aria-hidden="true"></span>
+            <div class="story__chapter-body">
+              <h3 class="story__chapter-title">Проклятие родилось из страха</h3>
+              <p class="story__text">
+                Люди не верят в монстров — и потому не замечают, как те сгущаются из их
+                собственного страха. Чем громче паника, тем выше класс угрозы.
+              </p>
+            </div>
+          </li>
+
+          <li class="story__chapter" data-story-chapter data-reveal>
+            <span class="story__num" aria-hidden="true">02</span>
+            <span class="story__dot" aria-hidden="true"></span>
+            <div class="story__chapter-body">
+              <h3 class="story__chapter-title">Школа магии в Токио</h3>
+              <p class="story__text">
+                Здесь учат видеть проклятую энергию и превращать её в технику. Наставники
+                не обещают, что до выпуска доживут все.
+              </p>
+            </div>
+          </li>
+
+          <li class="story__chapter" data-story-chapter data-reveal>
+            <span class="story__num" aria-hidden="true">03</span>
+            <span class="story__dot" aria-hidden="true"></span>
+            <div class="story__chapter-body">
+              <h3 class="story__chapter-title">Охота на пальцы</h3>
+              <p class="story__text">
+                Двадцать пальцев Сукуны разбросаны по стране. Каждый найденный палец делает
+                проклятие сильнее, а охотников — всё меньше.
+              </p>
+            </div>
+          </li>
+
+          <li class="story__chapter" data-story-chapter data-reveal>
+            <span class="story__num" aria-hidden="true">04</span>
+            <span class="story__dot" aria-hidden="true"></span>
+            <div class="story__chapter-body">
+              <h3 class="story__chapter-title">Тэссай: турнир</h3>
+              <p class="story__text">
+                Соревнование школ сводит техники и амбиции в одном зале. Победа здесь значит
+                больше титула: она показывает, кто готов к настоящей войне.
+              </p>
+            </div>
+          </li>
+
+          <li class="story__chapter" data-story-chapter data-reveal>
+            <span class="story__num" aria-hidden="true">05</span>
+            <span class="story__dot" aria-hidden="true"></span>
+            <div class="story__chapter-body">
+              <h3 class="story__chapter-title">Битва за Сибуя</h3>
+              <p class="story__text">
+                Город становится ареной: улицы перекрыты, правила отменены, потери не
+                комментируют. После этой ночи прежнего мира больше нет.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="story__aside">
+        <blockquote class="story__quote" data-reveal>
+          <p>«Страх — самая честная форма энергии. Он не спрашивает разрешения.»</p>
+          <cite>полевые записи · Токио</cite>
+        </blockquote>
+
+        <dl class="story__dossier" data-reveal>
+          <div>
+            <dt>Период</dt>
+            <dd>2018 — наши дни</dd>
+          </div>
+          <div>
+            <dt>Место</dt>
+            <dd>Токио, Япония</dd>
+          </div>
+          <div>
+            <dt>Угроза</dt>
+            <dd>особый класс</dd>
+          </div>
+        </dl>
+
+        <p class="story__stamp" aria-hidden="true">
+          <span class="story__stamp-jp" lang="ja">呪</span>
+          <span class="story__stamp-meta">архив · 07</span>
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- gallery -->
+<!-- 08-gallery: стена постеров + лайтбокс -->
+<section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="container">
+    <header class="gallery__head" data-reveal>
+      <div>
+        <p class="eyebrow gallery__eyebrow">08 / 09 — архив</p>
+        <h2 class="h2 gallery__title" id="gallery-title">ГАЛЕРЕЯ</h2>
+      </div>
+      <div class="gallery__head-aside">
+        <p class="gallery__count">17 постеров</p>
+        <p class="gallery__hint">
+          клик или Enter — открыть · <span aria-hidden="true">← →</span> — листать ·
+          <span aria-hidden="true">Esc</span> — закрыть
+        </p>
+      </div>
+    </header>
+
+    <ul class="gallery__grid" data-reveal-group>
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="gojo"
+            data-title="Годзё: синий постер"
+            data-author="Prenku Art"
+            data-w="736"
+            data-h="920"
+            aria-label="Открыть постер: Годзё: синий постер — Prenku Art"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/gojo.avif" />
+              <img
+                src="img/gojo.jpg"
+                alt=""
+                width="736"
+                height="920"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Годзё: синий постер</span>
+            <span class="gallery__caption-author">Prenku Art</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="gojo-close"
+            data-title="Годзё: крупный план"
+            data-author="Prenku Art"
+            data-w="736"
+            data-h="921"
+            aria-label="Открыть постер: Годзё: крупный план — Prenku Art"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/gojo-close.avif" />
+              <img
+                src="img/gojo-close.jpg"
+                alt=""
+                width="736"
+                height="921"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Годзё: крупный план</span>
+            <span class="gallery__caption-author">Prenku Art</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="geto-blue"
+            data-title="Гэто: синий профиль"
+            data-author="Prenku Art"
+            data-w="736"
+            data-h="921"
+            aria-label="Открыть постер: Гэто: синий профиль — Prenku Art"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/geto-blue.avif" />
+              <img
+                src="img/geto-blue.jpg"
+                alt=""
+                width="736"
+                height="921"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Гэто: синий профиль</span>
+            <span class="gallery__caption-author">Prenku Art</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="nanami-red"
+            data-title="Нанами: красный"
+            data-author="Prenku Art"
+            data-w="736"
+            data-h="921"
+            aria-label="Открыть постер: Нанами: красный — Prenku Art"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/nanami-red.avif" />
+              <img
+                src="img/nanami-red.jpg"
+                alt=""
+                width="736"
+                height="921"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Нанами: красный</span>
+            <span class="gallery__caption-author">Prenku Art</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="inumaki"
+            data-title="Инумаки: печать"
+            data-author="Prenku Art"
+            data-w="736"
+            data-h="921"
+            aria-label="Открыть постер: Инумаки: печать — Prenku Art"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/inumaki.avif" />
+              <img
+                src="img/inumaki.jpg"
+                alt=""
+                width="736"
+                height="921"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Инумаки: печать</span>
+            <span class="gallery__caption-author">Prenku Art</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="itadori-red"
+            data-title="Итадори: красный"
+            data-author="Prenku Art"
+            data-w="736"
+            data-h="921"
+            aria-label="Открыть постер: Итадори: красный — Prenku Art"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/itadori-red.avif" />
+              <img
+                src="img/itadori-red.jpg"
+                alt=""
+                width="736"
+                height="921"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Итадори: красный</span>
+            <span class="gallery__caption-author">Prenku Art</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="itadori-dark"
+            data-title="Итадори: тёмный вектор"
+            data-author="автор неизвестен"
+            data-w="735"
+            data-h="920"
+            aria-label="Открыть постер: Итадори: тёмный вектор — автор неизвестен"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/itadori-dark.avif" />
+              <img
+                src="img/itadori-dark.jpg"
+                alt=""
+                width="735"
+                height="920"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Итадори: тёмный вектор</span>
+            <span class="gallery__caption-author">автор неизвестен</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="megumi"
+            data-title="Фушигуро: профиль"
+            data-author="автор неизвестен"
+            data-w="736"
+            data-h="1308"
+            aria-label="Открыть постер: Фушигуро: профиль — автор неизвестен"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/megumi.avif" />
+              <img
+                src="img/megumi.jpg"
+                alt=""
+                width="736"
+                height="1308"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Фушигуро: профиль</span>
+            <span class="gallery__caption-author">автор неизвестен</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="nanami-coat"
+            data-title="Нанами: плащ"
+            data-author="автор неизвестен"
+            data-w="736"
+            data-h="1308"
+            aria-label="Открыть постер: Нанами: плащ — автор неизвестен"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/nanami-coat.avif" />
+              <img
+                src="img/nanami-coat.jpg"
+                alt=""
+                width="736"
+                height="1308"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Нанами: плащ</span>
+            <span class="gallery__caption-author">автор неизвестен</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="nobara"
+            data-title="Нобара: горчичный фон"
+            data-author="автор неизвестен"
+            data-w="736"
+            data-h="1308"
+            aria-label="Открыть постер: Нобара: горчичный фон — автор неизвестен"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/nobara.avif" />
+              <img
+                src="img/nobara.jpg"
+                alt=""
+                width="736"
+                height="1308"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Нобара: горчичный фон</span>
+            <span class="gallery__caption-author">автор неизвестен</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="duo-red"
+            data-title="Гэто: горчичный профиль"
+            data-author="автор неизвестен"
+            data-w="675"
+            data-h="1200"
+            aria-label="Открыть постер: Гэто: горчичный профиль — автор неизвестен"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/duo-red.avif" />
+              <img
+                src="img/duo-red.jpg"
+                alt=""
+                width="675"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Гэто: горчичный профиль</span>
+            <span class="gallery__caption-author">автор неизвестен</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="itadori-smile"
+            data-title="Итадори: улыбка"
+            data-author="автор неизвестен"
+            data-w="736"
+            data-h="1308"
+            aria-label="Открыть постер: Итадори: улыбка — автор неизвестен"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/itadori-smile.avif" />
+              <img
+                src="img/itadori-smile.jpg"
+                alt=""
+                width="736"
+                height="1308"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Итадори: улыбка</span>
+            <span class="gallery__caption-author">автор неизвестен</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="geto-yellow"
+            data-title="Гэто: смех"
+            data-author="Keikw_art"
+            data-w="736"
+            data-h="915"
+            aria-label="Открыть постер: Гэто: смех — Keikw_art"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/geto-yellow.avif" />
+              <img
+                src="img/geto-yellow.jpg"
+                alt=""
+                width="736"
+                height="915"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Гэто: смех</span>
+            <span class="gallery__caption-author">Keikw_art</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="gojo-full"
+            data-title="Годзё: звёзды"
+            data-author="автор неизвестен"
+            data-w="736"
+            data-h="1338"
+            aria-label="Открыть постер: Годзё: звёзды — автор неизвестен"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/gojo-full.avif" />
+              <img
+                src="img/gojo-full.jpg"
+                alt=""
+                width="736"
+                height="1338"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Годзё: звёзды</span>
+            <span class="gallery__caption-author">автор неизвестен</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="gojo-alt"
+            data-title="Годзё: альтернатива"
+            data-author="автор неизвестен"
+            data-w="736"
+            data-h="917"
+            aria-label="Открыть постер: Годзё: альтернатива — автор неизвестен"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/gojo-alt.avif" />
+              <img
+                src="img/gojo-alt.jpg"
+                alt=""
+                width="736"
+                height="917"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Годзё: альтернатива</span>
+            <span class="gallery__caption-author">автор неизвестен</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="gojo-alt2"
+            data-title="Годзё: альтернатива II"
+            data-author="автор неизвестен"
+            data-w="716"
+            data-h="884"
+            aria-label="Открыть постер: Годзё: альтернатива II — автор неизвестен"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/gojo-alt2.avif" />
+              <img
+                src="img/gojo-alt2.jpg"
+                alt=""
+                width="716"
+                height="884"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Годзё: альтернатива II</span>
+            <span class="gallery__caption-author">автор неизвестен</span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li class="gallery__item">
+        <figure class="gallery__card" data-tilt>
+          <button
+            class="gallery__open"
+            type="button"
+            data-gallery-open
+            data-cursor="view"
+            data-slug="reserve-1"
+            data-title="Резерв"
+            data-author="автор неизвестен"
+            data-w="736"
+            data-h="1089"
+            aria-label="Открыть постер: Резерв — автор неизвестен"
+          >
+            <picture class="gallery__media">
+              <source type="image/avif" srcset="img/reserve-1.avif" />
+              <img
+                src="img/reserve-1.jpg"
+                alt=""
+                width="736"
+                height="1089"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+          <figcaption class="gallery__caption">
+            <span class="gallery__caption-title">Резерв</span>
+            <span class="gallery__caption-author">автор неизвестен</span>
+          </figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+
+  <dialog
+    class="lightbox"
+    data-gallery-dialog
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    aria-describedby="lightbox-hint"
+  >
+    <div class="lightbox__frame">
+      <header class="lightbox__bar">
+        <p class="lightbox__count" aria-live="polite">
+          <span data-gallery-index>01</span> / <span data-gallery-total>17</span>
+        </p>
+        <button class="lightbox__close" type="button" data-gallery-close>
+          Закрыть <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <div class="lightbox__stage">
+        <button
+          class="lightbox__nav lightbox__nav--prev"
+          type="button"
+          data-gallery-prev
+          aria-label="Предыдущий постер"
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+
+        <figure class="lightbox__figure">
+          <picture class="lightbox__picture">
+            <source type="image/avif" data-gallery-source />
+            <img data-gallery-image alt="" width="736" height="920" />
+          </picture>
+          <figcaption class="lightbox__caption" id="lightbox-caption">
+            <span data-gallery-title>Годзё: синий постер</span>
+            <span class="lightbox__dash" aria-hidden="true">—</span>
+            <span data-gallery-author>Prenku Art</span>
+          </figcaption>
+        </figure>
+
+        <button
+          class="lightbox__nav lightbox__nav--next"
+          type="button"
+          data-gallery-next
+          aria-label="Следующий постер"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <p class="lightbox__hint" id="lightbox-hint">
+        <span aria-hidden="true">← →</span> листать · <span aria-hidden="true">Esc</span> закрыть
+      </p>
+    </div>
+  </dialog>
+</section>
+
+<!-- cta -->
+<!-- 09-cta: финальная красная секция + футер -->
+<section class="section cta" id="cta" aria-labelledby="cta-title">
+  <div class="cta__poster" data-cta-poster data-cursor="view" aria-hidden="true"></div>
+  <div class="cta__veil" aria-hidden="true"></div>
+
+  <div class="container cta__inner">
+    <header class="cta__top" data-reveal>
+      <p class="eyebrow cta__eyebrow">09 / 09 — финал</p>
+      <p class="cta__top-note">
+        арена открыта <span aria-hidden="true">·</span>
+        <span class="cta__jp" lang="ja">領域展開</span>
+      </p>
+    </header>
+
+    <div class="cta__hero">
+      <p class="cta__kicker" data-reveal>готов?</p>
+      <h2 class="cta__title" id="cta-title" data-reveal>
+        <a
+          class="btn btn--solid cta__duel"
+          href="#battle"
+          aria-label="Начать дуэль — перейти к арене"
+        >
+          <span class="cta__duel-text">НАЧАТЬ ДУЭЛЬ</span>
+          <span class="cta__duel-arrow" aria-hidden="true">→</span>
+        </a>
+      </h2>
+      <p class="cta__tagline" data-reveal>три раунда. одна техника. никаких правил.</p>
+    </div>
+
+    <footer class="cta__footer">
+      <div class="cta__footer-brand">
+        <span class="cta__sigil" aria-hidden="true" lang="ja">呪</span>
+        <div>
+          <p class="cta__footer-title">Магическая битва</p>
+          <p class="cta__footer-sub">fan-made · некоммерческий проект</p>
+        </div>
+      </div>
+
+      <div class="cta__footer-meta">
+        <p class="cta__author">автор — NK</p>
+        <p>© <span data-cta-year>2026</span> · fan project</p>
+      </div>
+    </footer>
+  </div>
+</section>
+    </main>
+
+  </body>
+</html>
