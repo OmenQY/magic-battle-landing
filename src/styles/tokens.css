@@ -1,0 +1,68 @@
+/* ============================================================
+   Токены. Единственный источник палитры, типографики и ритма.
+   Менять цвета/шрифты — только здесь.
+   ============================================================ */
+
+:root {
+  /* --- палитра (ТЗ 3.2) --- */
+  --ink: #0b0b0d;
+  --ink-soft: #16161c;
+  --paper: #f4efe6;
+  --paper-dim: #e6ddcd;
+  --red: #d81e1e;
+  --red-deep: #a21414;
+  --blue: #1f4fd8;
+  --blue-deep: #16389e;
+  --mustard: #e5b93c;
+  --acid: #f2e518;
+  --cyan: #57e3f2;
+  --pink: #ff3e8e;
+  --mint: #93bfb2;
+
+  /* --- шрифты (ТЗ 3.3) --- */
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-latin: "Anton", "Unbounded", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --font-jp: "Noto Sans JP", sans-serif;
+
+  /* --- типографическая шкала --- */
+  --step--1: clamp(11px, 0.95vw, 13px);
+  --step-0: clamp(15px, 1.1vw, 18px);
+  --step-1: clamp(19px, 1.6vw, 26px);
+  --step-2: clamp(26px, 2.6vw, 40px);
+  --step-3: clamp(32px, 6vw, 80px);
+  --step-4: clamp(48px, 11vw, 180px);
+
+  /* --- ритм --- */
+  --gutter: clamp(16px, 3.2vw, 48px);
+  --section-y: clamp(64px, 9vw, 160px);
+  --container-max: 1440px;
+  --gap: clamp(12px, 1.6vw, 24px);
+
+  /* --- движение (ТЗ 3.6) --- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-punch: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 480ms;
+  --dur-4: 900ms;
+
+  /* --- слои --- */
+  --z-header: 50;
+  --z-overlay: 80;
+  --z-modal: 90;
+  --z-cursor: 100;
+
+  /* --- линии --- */
+  --line: 2px solid var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+}

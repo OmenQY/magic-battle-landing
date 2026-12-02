@@ -1,0 +1,472 @@
+<section class="section roster" id="roster" aria-labelledby="roster-title">
+  <span class="roster__grain" aria-hidden="true"></span>
+
+  <div class="container roster__inner">
+    <header class="roster__head" data-reveal>
+      <div class="roster__heading">
+        <p class="roster__kicker">
+          <span>03 / 09</span>
+          <span aria-hidden="true">/</span>
+          <span>Кто сражается</span>
+        </p>
+        <h2 class="roster__title" id="roster-title">
+          РОСТЕР<span class="roster__title-mark" aria-hidden="true">✦</span>
+        </h2>
+      </div>
+      <p class="roster__intro">
+        Семь имён, семь техник и ни одного честного шанса. Выбери, за кем смотреть, —
+        остальное решит воля.
+      </p>
+    </header>
+
+    <div class="roster__controls" data-reveal>
+      <div class="roster__filters" role="group" aria-label="Фильтр персонажей">
+        <button
+          class="roster__chip is-active"
+          type="button"
+          data-filter="all"
+          aria-pressed="true"
+          aria-controls="roster-grid"
+        >
+          Все <span class="roster__chip-count" aria-hidden="true">7</span>
+        </button>
+        <button
+          class="roster__chip"
+          type="button"
+          data-filter="student"
+          aria-pressed="false"
+          aria-controls="roster-grid"
+        >
+          Ученики <span class="roster__chip-count" aria-hidden="true">4</span>
+        </button>
+        <button
+          class="roster__chip"
+          type="button"
+          data-filter="mentor"
+          aria-pressed="false"
+          aria-controls="roster-grid"
+        >
+          Наставники <span class="roster__chip-count" aria-hidden="true">2</span>
+        </button>
+        <button
+          class="roster__chip"
+          type="button"
+          data-filter="antagonist"
+          aria-pressed="false"
+          aria-controls="roster-grid"
+        >
+          Антагонисты <span class="roster__chip-count" aria-hidden="true">1</span>
+        </button>
+      </div>
+      <p class="roster__count" data-roster-count aria-live="polite">Показано 7 из 7</p>
+    </div>
+
+    <div
+      class="roster__grid"
+      id="roster-grid"
+      data-roster-grid
+      data-reveal
+    >
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="hero"
+        data-accent="blue"
+        tabindex="0"
+        aria-label="Сатору Годзё. Техника «Бесконечность». Сила 10, скорость 9, контроль 10 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">01</span>
+          <span class="roster__role">Наставник</span>
+          <picture>
+            <source srcset="/img/gojo-close.avif" type="image/avif" />
+            <img
+              src="/img/gojo-close.jpg"
+              alt="Сатору Годзё"
+              width="736"
+              height="921"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">GOJO SATORU</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Сатору Годзё</h3>
+          <p class="roster__technique"><span>Техника</span> Бесконечность</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 10 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">10</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 1"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 9 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">9</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.9"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 10 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">10</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 1"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="student"
+        data-accent="red"
+        tabindex="0"
+        aria-label="Юдзи Итадори. Техника «Расщепляющий кулак». Сила 8, скорость 7, контроль 5 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">02</span>
+          <span class="roster__role">Ученик</span>
+          <picture>
+            <source srcset="/img/itadori-smile.avif" type="image/avif" />
+            <img
+              src="/img/itadori-smile.jpg"
+              alt="Юдзи Итадори"
+              width="736"
+              height="1308"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">YUJI ITADORI</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Юдзи Итадори</h3>
+          <p class="roster__technique"><span>Техника</span> Расщепляющий кулак</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 8 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">8</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.8"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 7 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">7</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.7"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 5 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">5</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.5"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="student"
+        data-accent="red"
+        tabindex="0"
+        aria-label="Мегуми Фушигуро. Техника «Десять теней». Сила 6, скорость 7, контроль 9 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">03</span>
+          <span class="roster__role">Ученик</span>
+          <picture>
+            <source srcset="/img/megumi.avif" type="image/avif" />
+            <img
+              src="/img/megumi.jpg"
+              alt="Мегуми Фушигуро"
+              width="736"
+              height="1308"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">MEGUMI FUSHIGURO</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Мегуми Фушигуро</h3>
+          <p class="roster__technique"><span>Техника</span> Десять теней</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 6 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">6</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.6"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 7 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">7</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.7"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 9 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">9</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.9"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="student"
+        data-accent="mustard"
+        tabindex="0"
+        aria-label="Нобара Кугисаки. Техника «Соломенная кукла». Сила 5, скорость 6, контроль 7 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">04</span>
+          <span class="roster__role">Ученица</span>
+          <picture>
+            <source srcset="/img/nobara.avif" type="image/avif" />
+            <img
+              src="/img/nobara.jpg"
+              alt="Нобара Кугисаки"
+              width="675"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">NOBARA KUGISAKI</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Нобара Кугисаки</h3>
+          <p class="roster__technique"><span>Техника</span> Соломенная кукла</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 5 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">5</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.5"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 6 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">6</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.6"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 7 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">7</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.7"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="mentor"
+        data-accent="red"
+        tabindex="0"
+        aria-label="Кэнто Нанами. Техника «Соотношение 7:3». Сила 7, скорость 6, контроль 9 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">05</span>
+          <span class="roster__role">Наставник</span>
+          <picture>
+            <source srcset="/img/nanami-coat.avif" type="image/avif" />
+            <img
+              src="/img/nanami-coat.jpg"
+              alt="Кэнто Нанами"
+              width="736"
+              height="1308"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">KENTO NANAMI</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Кэнто Нанами</h3>
+          <p class="roster__technique"><span>Техника</span> Соотношение 7:3</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 7 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">7</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.7"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 6 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">6</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.6"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 9 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">9</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.9"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="student"
+        data-accent="blue"
+        tabindex="0"
+        aria-label="Тогэ Инумаки. Техника «Проклятая речь». Сила 4, скорость 7, контроль 8 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">06</span>
+          <span class="roster__role">Ученик</span>
+          <picture>
+            <source srcset="/img/inumaki.avif" type="image/avif" />
+            <img
+              src="/img/inumaki.jpg"
+              alt="Тогэ Инумаки"
+              width="736"
+              height="921"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">TOGE INUMAKI</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Тогэ Инумаки</h3>
+          <p class="roster__technique"><span>Техника</span> Проклятая речь</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 4 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">4</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.4"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 7 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">7</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.7"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 8 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">8</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.8"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article
+        class="roster__card"
+        data-cursor="view"
+        data-role="antagonist"
+        data-accent="acid"
+        tabindex="0"
+        aria-label="Сугуру Гэто. Техника «Проклятые духи». Сила 8, скорость 8, контроль 9 из 10."
+      >
+        <figure class="roster__figure">
+          <span class="roster__number" aria-hidden="true">07</span>
+          <span class="roster__role">Антагонист</span>
+          <picture>
+            <source srcset="/img/geto-yellow.avif" type="image/avif" />
+            <img
+              src="/img/geto-yellow.jpg"
+              alt="Сугуру Гэто"
+              width="736"
+              height="915"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="roster__latin" aria-hidden="true">SUGURU GETO</span>
+          <span class="roster__spot" aria-hidden="true"></span>
+        </figure>
+        <div class="roster__body">
+          <h3 class="roster__name">Сугуру Гэто</h3>
+          <p class="roster__technique"><span>Техника</span> Проклятые духи</p>
+          <ul class="roster__stats">
+            <li class="stat">
+              <span class="sr-only">Сила: 8 из 10</span>
+              <span class="stat__label" aria-hidden="true">Сила</span>
+              <span class="stat__value" aria-hidden="true">8</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.8"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Скорость: 8 из 10</span>
+              <span class="stat__label" aria-hidden="true">Скорость</span>
+              <span class="stat__value" aria-hidden="true">8</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.8"></span
+              ></span>
+            </li>
+            <li class="stat">
+              <span class="sr-only">Контроль: 9 из 10</span>
+              <span class="stat__label" aria-hidden="true">Контроль</span>
+              <span class="stat__value" aria-hidden="true">9</span>
+              <span class="stat__track" aria-hidden="true"
+                ><span class="stat__fill" style="--v: 0.9"></span
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <p class="roster__swipe" aria-hidden="true">Свайп <span>→</span></p>
+  </div>
+</section>

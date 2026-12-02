@@ -1,0 +1,454 @@
+/* ============================================================
+   05-techniques — синяя секция «ТЕХНИКИ».
+   Четыре карточки-аккордеона из characters.json; акцент каждой
+   карточки — цвет техники. Без JS панели раскрыты.
+   ============================================================ */
+
+.techniques {
+  --tech-line: color-mix(in srgb, #ffffff 26%, transparent);
+
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(72px, 10vw, 150px);
+  overflow: clip;
+  background:
+    linear-gradient(180deg, var(--blue-deep) 0%, var(--blue) 22%, var(--blue) 78%, var(--blue-deep) 100%);
+  color: #ffffff;
+}
+
+.techniques::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0 22px,
+    color-mix(in srgb, #ffffff 5%, transparent) 22px 23px
+  );
+  mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+
+.techniques__glyph {
+  position: absolute;
+  top: clamp(40px, 6vw, 90px);
+  right: -0.06em;
+  z-index: 0;
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: clamp(260px, 42vw, 620px);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, #ffffff 13%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.techniques__index {
+  position: absolute;
+  bottom: clamp(20px, 3vw, 48px);
+  left: var(--gutter);
+  z-index: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(90px, 16vw, 230px);
+  line-height: 0.7;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, #ffffff 12%, transparent);
+  pointer-events: none;
+}
+
+.techniques__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- шапка --- */
+.techniques__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+
+.techniques__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #ffffff 82%, transparent);
+}
+
+.techniques__kicker-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 35%, transparent);
+}
+
+.techniques__title {
+  margin-top: clamp(12px, 2vw, 22px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(44px, 8.4vw, 126px);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.techniques__lead {
+  margin-top: clamp(14px, 2vw, 22px);
+  max-width: 46ch;
+  font-size: var(--step-0);
+  line-height: 1.5;
+  color: color-mix(in srgb, #ffffff 86%, transparent);
+  text-wrap: pretty;
+}
+
+.techniques__note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  max-width: 270px;
+  padding: 12px 16px;
+  border: 1px solid var(--tech-line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #ffffff 78%, transparent);
+}
+
+.techniques__note-value {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* --- сетка карточек --- */
+.techniques__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  align-items: stretch;
+}
+
+/* --- карточка техники --- */
+.tech-card {
+  --tech: var(--red);
+  --tech-text: var(--tech);
+  --tech-tint: color-mix(in srgb, var(--paper) 88%, var(--tech));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 18px 20px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 var(--ink);
+  transition:
+    transform 180ms var(--ease-punch),
+    box-shadow 180ms var(--ease-punch),
+    background-color 180ms var(--ease-out);
+}
+
+.tech-card[data-tech="red"] {
+  --tech: var(--red);
+}
+
+.tech-card[data-tech="blue"] {
+  --tech: var(--blue);
+}
+
+.tech-card[data-tech="purple"] {
+  --tech: color-mix(in srgb, var(--blue) 46%, var(--pink));
+}
+
+.tech-card[data-tech="fist"] {
+  --tech: var(--acid);
+  --tech-text: var(--ink);
+}
+
+.tech-card__stripe {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: var(--tech);
+}
+
+.tech-card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 34px;
+}
+
+.tech-card__index {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.tech-card__sigil {
+  margin-left: auto;
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--tech-text);
+}
+
+.tech-card__badge {
+  padding: 4px 6px;
+  border-left: 4px solid var(--tech);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tech-card__title {
+  margin-top: 14px;
+}
+
+.tech-card__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 4px 0;
+  text-align: left;
+}
+
+.tech-card__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition: color 160ms var(--ease-out);
+}
+
+.tech-card__chevron {
+  position: relative;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+}
+
+.tech-card__chevron::before,
+.tech-card__chevron::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 1px;
+  width: 12px;
+  height: 2px;
+  background: var(--ink);
+  transition: transform 200ms var(--ease-out);
+}
+
+.tech-card__chevron::after {
+  transform: rotate(90deg);
+}
+
+.tech-card__toggle[aria-expanded="true"] .tech-card__chevron::after {
+  transform: rotate(0deg);
+}
+
+.tech-card__teaser {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+.tech-card__panel {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 32%, transparent);
+}
+
+.tech-card__panel[hidden] {
+  display: none;
+}
+
+.tech-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.tech-card__stat {
+  padding-left: 9px;
+  border-left: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.tech-card__stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.tech-card__stat dt {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 58%, transparent);
+}
+
+.tech-card__stat dd {
+  margin: 3px 0 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tech-card__note {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
+  text-wrap: pretty;
+}
+
+.tech-card__pick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 16px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.tech-card__pick:hover,
+.tech-card__pick:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tech-card__pick[data-picked="true"] {
+  background: var(--tech);
+  color: #ffffff;
+}
+
+.tech-card[data-tech="fist"] .tech-card__pick[data-picked="true"] {
+  color: var(--ink);
+}
+
+.tech-card :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* --- hover: жёсткий сдвиг и цвет техники --- */
+@media (hover: hover) and (pointer: fine) {
+  .tech-card:hover,
+  .tech-card:focus-within {
+    transform: translate(-4px, -4px);
+    background: var(--tech-tint);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .tech-card:hover .tech-card__name,
+  .tech-card:focus-within .tech-card__name {
+    color: var(--tech-text);
+  }
+}
+
+.tech-card.is-open {
+  background: var(--tech-tint);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.tech-card.is-open .tech-card__name {
+  color: var(--tech-text);
+}
+
+/* --- адаптив --- */
+@media (max-width: 1180px) {
+  .techniques__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .techniques__head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .techniques__note {
+    justify-self: start;
+  }
+
+  .tech-card {
+    padding: 22px 16px 18px;
+  }
+
+  .techniques__glyph {
+    font-size: clamp(200px, 60vw, 360px);
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 560px) {
+  .techniques__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .techniques__title {
+    font-size: clamp(40px, 13vw, 64px);
+  }
+
+  .techniques__index {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-card,
+  .tech-card__name,
+  .tech-card__chevron::before,
+  .tech-card__chevron::after,
+  .tech-card__pick {
+    transition: none;
+  }
+
+  .tech-card:hover,
+  .tech-card:focus-within {
+    transform: none;
+  }
+}

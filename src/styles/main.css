@@ -1,0 +1,14 @@
+/* Точка входа стилей: порядок важен — токены, база, компоненты, секции. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+
+@import "./sections/01-hero.css";
+@import "./sections/02-ticker.css";
+@import "./sections/03-roster.css";
+@import "./sections/04-domain.css";
+@import "./sections/05-techniques.css";
+@import "./sections/06-battle.css";
+@import "./sections/07-story.css";
+@import "./sections/08-gallery.css";
+@import "./sections/09-cta.css";

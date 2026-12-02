@@ -1,0 +1,410 @@
+/* ============================================================
+   08-gallery — стена постеров (masonry) + доступный лайтбокс.
+   ============================================================ */
+
+.gallery {
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 2px solid var(--ink);
+}
+
+.gallery__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(16px, 3vw, 40px);
+  padding-bottom: clamp(18px, 2.4vw, 28px);
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+  margin-bottom: clamp(24px, 3.4vw, 48px);
+}
+
+.gallery__eyebrow {
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+  margin-bottom: 12px;
+}
+
+.gallery__title {
+  text-transform: uppercase;
+}
+
+.gallery__head-aside {
+  display: grid;
+  gap: 6px;
+  text-align: right;
+}
+
+.gallery__count {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gallery__hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--paper) 62%, transparent);
+}
+
+/* --- masonry ----------------------------------------------- */
+
+.gallery__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  column-count: 4;
+  column-gap: var(--gap);
+}
+
+.gallery__item {
+  break-inside: avoid;
+  margin-bottom: var(--gap);
+}
+
+.gallery__card {
+  margin: 0;
+  position: relative;
+}
+
+.gallery__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--paper) 20%, transparent);
+  background: var(--ink-soft);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+
+.gallery__media {
+  display: block;
+  transition: rotate var(--dur-3) var(--ease-out);
+}
+
+/* лёгкий «расклеенный» разворот, выравнивается на hover */
+.gallery__item:nth-child(4n + 1) .gallery__media {
+  rotate: -0.5deg;
+}
+
+.gallery__item:nth-child(4n + 3) .gallery__media {
+  rotate: 0.45deg;
+}
+
+.gallery__media img {
+  width: 100%;
+  height: auto;
+  filter: saturate(0.92) contrast(1.02);
+  transition: transform var(--dur-3) var(--ease-out),
+    filter var(--dur-3) var(--ease-out);
+}
+
+.gallery__open:hover .gallery__media,
+.gallery__open:focus-visible .gallery__media {
+  rotate: 0deg;
+}
+
+.gallery__open:hover .gallery__media img,
+.gallery__open:focus-visible .gallery__media img {
+  transform: scale(1.035);
+  filter: saturate(1) contrast(1.04);
+}
+
+.gallery__open:hover {
+  border-color: color-mix(in srgb, var(--paper) 48%, transparent);
+}
+
+.gallery__open:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.gallery__caption {
+  display: grid;
+  gap: 3px;
+  padding-top: 10px;
+}
+
+.gallery__caption-title {
+  font-size: var(--step--1);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.gallery__caption-author {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--paper) 56%, transparent);
+}
+
+@media (max-width: 1200px) {
+  .gallery__grid {
+    column-count: 3;
+  }
+}
+
+@media (max-width: 860px) {
+  .gallery__grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery__head-aside {
+    text-align: left;
+  }
+
+  .gallery__hint {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .gallery__grid {
+    column-count: 1;
+  }
+}
+
+/* --- лайтбокс ---------------------------------------------- */
+
+html.is-lightbox-open,
+html.is-lightbox-open body {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(10px, 2vw, 28px);
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(6, 6, 8, 0.9);
+  backdrop-filter: blur(8px) saturate(0.6);
+}
+
+.lightbox__frame {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(10px, 1.6vw, 18px);
+  width: min(1180px, 100%);
+  max-height: 100%;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid color-mix(in srgb, var(--paper) 26%, transparent);
+  background: color-mix(in srgb, var(--ink) 94%, transparent);
+  animation: lightbox-in var(--dur-2) var(--ease-punch) both;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lightbox__count {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+
+.lightbox__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--paper) 32%, transparent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
+}
+
+.lightbox__close:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.lightbox__close span {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.lightbox__stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(6px, 1.4vw, 18px);
+  min-height: 0;
+}
+
+.lightbox__nav {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 4vw, 52px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--paper) 32%, transparent);
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
+  color: var(--paper);
+  font-size: 20px;
+  line-height: 1;
+  transition: background-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+
+.lightbox__nav:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+.lightbox__figure {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
+
+.lightbox__picture {
+  display: block;
+  min-height: 0;
+}
+
+.lightbox__picture img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 230px);
+  margin-inline: auto;
+  border: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+  background: var(--ink-soft);
+}
+
+.lightbox__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 68ch;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.lightbox__dash {
+  color: color-mix(in srgb, var(--paper) 45%, transparent);
+}
+
+.lightbox__caption [data-gallery-author] {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+
+.lightbox__hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: color-mix(in srgb, var(--paper) 56%, transparent);
+}
+
+.lightbox :focus-visible {
+  outline-color: var(--cyan);
+}
+
+@media (max-width: 640px) {
+  .lightbox {
+    padding: 8px;
+  }
+
+  .lightbox__frame {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .lightbox__close {
+    padding: 7px 10px;
+  }
+
+  .lightbox__picture img {
+    max-height: calc(100svh - 210px);
+  }
+
+  .lightbox__nav {
+    width: 34px;
+    font-size: 16px;
+  }
+
+  .lightbox__stage {
+    gap: 4px;
+  }
+
+  .lightbox__hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox__frame {
+    animation: none;
+  }
+
+  .gallery__media,
+  .gallery__media img,
+  .gallery__open {
+    transition: none;
+  }
+}
+
+/* Без JS reveal-модуль не добавит .is-visible — секция должна остаться читаемой. */
+@media (scripting: none) {
+  .gallery [data-reveal],
+  .gallery [data-reveal-group] > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

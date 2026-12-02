@@ -1,0 +1,175 @@
+<!-- 06-battle: дуэль Годзё против Гэто на три раунда. Техники и числа собирает battle.ts из данных. -->
+<section class="section battle" id="battle" aria-labelledby="battle-title">
+  <div class="container battle__inner">
+    <header class="battle__head">
+      <div class="battle__head-main">
+        <p class="battle__kicker">
+          <span class="battle__kicker-dot" aria-hidden="true"></span>06 / Дуэль
+        </p>
+        <h2 class="battle__title" id="battle-title">Три раунда</h2>
+        <p class="battle__lead">
+          Годзё против Гэто. По 100 HP и 100 CE. Три раунда — потом считаем, кто остался стоять.
+        </p>
+      </div>
+      <p class="battle__round" aria-live="polite">
+        Раунд <b data-round>1</b> <span aria-hidden="true">/</span> <span class="battle__round-total">3</span>
+      </p>
+    </header>
+
+    <div class="duel" data-duel>
+      <article class="duel__fighter duel__fighter--player" data-fighter="player">
+        <figure class="duel__plate">
+          <picture>
+            <source type="image/avif" srcset="/img/gojo-close.avif" />
+            <img
+              src="/img/gojo-close.jpg"
+              alt="Иллюстрация: Сатору Годзё, работа Prenku Art"
+              width="736"
+              height="921"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption class="duel__tag">Годзё</figcaption>
+        </figure>
+        <div class="duel__stats">
+          <div class="duel__identity">
+            <h3 class="duel__name">Сатору Годзё</h3>
+            <p class="duel__role">Сильнейший</p>
+          </div>
+          <div class="duel__meter">
+            <div class="duel__meter-head">
+              <span class="duel__meter-label">HP</span>
+              <span class="duel__value" data-hp>100</span>
+            </div>
+            <div
+              class="duel__bar duel__bar--hp"
+              role="progressbar"
+              aria-label="Здоровье Годзё"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+              data-hp-bar
+            >
+              <span class="duel__bar-fill" data-hp-fill></span>
+            </div>
+          </div>
+          <div class="duel__meter">
+            <div class="duel__meter-head">
+              <span class="duel__meter-label">CE</span>
+              <span class="duel__value" data-ce>100</span>
+            </div>
+            <div
+              class="duel__bar duel__bar--ce"
+              role="progressbar"
+              aria-label="Проклятая энергия Годзё"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+              data-ce-bar
+            >
+              <span class="duel__bar-fill" data-ce-fill></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="duel__center">
+        <p class="duel__vs" aria-hidden="true">VS</p>
+        <p class="duel__turn" data-turn aria-live="polite">Раунд 1 · твой ход</p>
+        <p class="duel__round-result" data-round-result></p>
+      </div>
+
+      <article class="duel__fighter duel__fighter--enemy" data-fighter="enemy">
+        <figure class="duel__plate">
+          <picture>
+            <source type="image/avif" srcset="/img/geto-yellow.avif" />
+            <img
+              src="/img/geto-yellow.jpg"
+              alt="Иллюстрация: Сугуру Гэто, работа Keikw_art"
+              width="736"
+              height="915"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption class="duel__tag">Гэто</figcaption>
+        </figure>
+        <div class="duel__stats">
+          <div class="duel__identity">
+            <h3 class="duel__name">Сугуру Гэто</h3>
+            <p class="duel__role">Проклятые духи</p>
+          </div>
+          <div class="duel__meter">
+            <div class="duel__meter-head">
+              <span class="duel__meter-label">HP</span>
+              <span class="duel__value" data-hp>100</span>
+            </div>
+            <div
+              class="duel__bar duel__bar--hp"
+              role="progressbar"
+              aria-label="Здоровье Гэто"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+              data-hp-bar
+            >
+              <span class="duel__bar-fill" data-hp-fill></span>
+            </div>
+          </div>
+          <div class="duel__meter">
+            <div class="duel__meter-head">
+              <span class="duel__meter-label">CE</span>
+              <span class="duel__value" data-ce>100</span>
+            </div>
+            <div
+              class="duel__bar duel__bar--ce"
+              role="progressbar"
+              aria-label="Проклятая энергия Гэто"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+              data-ce-bar
+            >
+              <span class="duel__bar-fill" data-ce-fill></span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="battle__controls" data-controls>
+      <div class="battle__controls-head">
+        <h3 class="battle__subtitle">Выбери технику</h3>
+        <p class="battle__hint" data-battle-status aria-live="polite">
+          Цена списывается из CE. Фиолетовый доступен со второго раунда.
+        </p>
+      </div>
+      <div class="battle__techs" data-tech-buttons></div>
+      <noscript>
+        <p class="battle__noscript">
+          Дуэль требует JavaScript. Техники: красный — 18–26 урона за 20 CE; синий — 12–18 за 12 CE;
+          фиолетовый — 34–44 за 40 CE, со второго раунда; кулак — 10–16 бесплатно и +8 CE.
+        </p>
+      </noscript>
+    </div>
+
+    <div class="battle__result" data-result hidden>
+      <p class="battle__result-kicker" data-result-kicker>Итог</p>
+      <h3 class="battle__result-title" data-result-title>Домен устоял.</h3>
+      <p class="battle__result-text" data-result-text></p>
+      <p class="battle__rating">Рейтинг <b data-rating>0</b></p>
+      <button class="btn btn--primary battle__retry" type="button" data-restart>Ещё раз</button>
+    </div>
+
+    <div class="battle__logbox">
+      <div class="battle__log-head">
+        <span>Лог боя</span>
+        <span class="battle__log-count" data-log-count aria-hidden="true">01</span>
+      </div>
+      <ol class="battle__log" data-log aria-live="polite" aria-relevant="additions" aria-label="Лог боя">
+        <li>Дуэль началась. Годзё против Гэто.</li>
+      </ol>
+    </div>
+  </div>
+</section>

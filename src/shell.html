@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Магическая битва — интерактивный лендинг</title>
+    <meta
+      name="description"
+      content="Интерактивный фан-лендинг по мотивам Jujutsu Kaisen: проклятая энергия, ростер, расширение территории и дуэль на три раунда."
+    />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Магическая битва — интерактивный лендинг" />
+    <meta
+      property="og:description"
+      content="Проклятая энергия не прощает. Ростер, расширение территории и дуэль на три раунда."
+    />
+    <meta property="og:image" content="/img/gojo-close.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- canonical/og:url подставить при деплое: домен ещё не известен -->
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Sans+JP:wght@700&family=Unbounded:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body class="on-ink">
+    <a class="skip-link" href="#main">К содержанию</a>
+
+    <div class="scroll-progress" aria-hidden="true">
+      <span class="scroll-progress__bar" data-progress></span>
+    </div>
+
+    <header class="site-header" data-header>
+      <a class="site-header__brand" href="#hero">
+        <span class="site-header__sigil" aria-hidden="true">呪</span>
+        <span>Magic Battle</span>
+      </a>
+      <nav class="site-header__nav" aria-label="Разделы страницы">
+        <a href="#roster">Ростер</a>
+        <a href="#domain">Домен</a>
+        <a href="#battle">Дуэль</a>
+        <a href="#gallery">Галерея</a>
+      </nav>
+      <button class="sound-toggle" type="button" aria-pressed="false" data-sound-toggle>
+        <span aria-hidden="true">♪</span>
+        <span class="sr-only">Звук</span>
+      </button>
+    </header>
+
+    <main id="main">
+<!--SECTIONS_HTML-->
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

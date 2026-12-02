@@ -1,0 +1,115 @@
+{
+  "characters": [
+    {
+      "id": "gojo",
+      "name": "Сатору Годзё",
+      "nameLatin": "GOJO SATORU",
+      "role": "hero",
+      "technique": "Бесконечность",
+      "stats": { "power": 10, "speed": 9, "control": 10 },
+      "image": "gojo-close",
+      "color": "blue",
+      "quote": "Не беспокойся. Я сильнейший."
+    },
+    {
+      "id": "itadori",
+      "name": "Юдзи Итадори",
+      "nameLatin": "YUJI ITADORI",
+      "role": "student",
+      "technique": "Расщепляющий кулак",
+      "stats": { "power": 8, "speed": 7, "control": 5 },
+      "image": "itadori-smile",
+      "color": "red",
+      "quote": "Я не хочу, чтобы кто-то умирал."
+    },
+    {
+      "id": "megumi",
+      "name": "Мегуми Фушигуро",
+      "nameLatin": "MEGUMI FUSHIGURO",
+      "role": "student",
+      "technique": "Десять теней",
+      "stats": { "power": 6, "speed": 7, "control": 9 },
+      "image": "megumi",
+      "color": "red",
+      "quote": "Я спасу того, кого хочу спасти."
+    },
+    {
+      "id": "nobara",
+      "name": "Нобара Кугисаки",
+      "nameLatin": "NOBARA KUGISAKI",
+      "role": "student",
+      "technique": "Соломенная кукла",
+      "stats": { "power": 5, "speed": 6, "control": 7 },
+      "image": "nobara",
+      "color": "mustard",
+      "quote": "Женщина не обязана объяснять, почему она сильная."
+    },
+    {
+      "id": "nanami",
+      "name": "Кэнто Нанами",
+      "nameLatin": "KENTO NANAMI",
+      "role": "mentor",
+      "technique": "Соотношение 7:3",
+      "stats": { "power": 7, "speed": 6, "control": 9 },
+      "image": "nanami-coat",
+      "color": "red",
+      "quote": "Работа — это грязь. Я в ней разбираюсь."
+    },
+    {
+      "id": "inumaki",
+      "name": "Тогэ Инумаки",
+      "nameLatin": "TOGE INUMAKI",
+      "role": "student",
+      "technique": "Проклятая речь",
+      "stats": { "power": 4, "speed": 7, "control": 8 },
+      "image": "inumaki",
+      "color": "blue",
+      "quote": "Лосось."
+    },
+    {
+      "id": "geto",
+      "name": "Сугуру Гэто",
+      "nameLatin": "SUGURU GETO",
+      "role": "antagonist",
+      "technique": "Проклятые духи",
+      "stats": { "power": 8, "speed": 8, "control": 9 },
+      "image": "geto-yellow",
+      "color": "acid",
+      "quote": "Обезьяны должны знать своё место."
+    }
+  ],
+  "techniques": [
+    {
+      "id": "red",
+      "name": "КРАСНЫЙ",
+      "damage": [18, 26],
+      "cost": 20,
+      "minRound": 1,
+      "note": "Отбрасывает. В третьем раунде +10% к урону."
+    },
+    {
+      "id": "blue",
+      "name": "СИНИЙ",
+      "damage": [12, 18],
+      "cost": 12,
+      "minRound": 1,
+      "note": "Притягивает и не промахивается."
+    },
+    {
+      "id": "purple",
+      "name": "ФИОЛЕТОВЫЙ",
+      "damage": [34, 44],
+      "cost": 40,
+      "minRound": 2,
+      "note": "Только со второго раунда. Смешивает два цвета."
+    },
+    {
+      "id": "fist",
+      "name": "КУЛАК",
+      "damage": [10, 16],
+      "cost": 0,
+      "minRound": 1,
+      "note": "Бесплатно и восстанавливает 8 проклятой энергии."
+    }
+  ]
+}

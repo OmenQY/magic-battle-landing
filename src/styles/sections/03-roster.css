@@ -1,0 +1,618 @@
+/* ============================================================
+   03-roster — светлая «бумажная» плашка.
+   Сетка карточек, фильтры по data-role, статы-полоски,
+   spotlight за курсором (roster.ts), мобильный scroll-snap.
+   ============================================================ */
+
+.roster {
+  --plate: var(--paper);
+  --plate-ink: var(--ink);
+  position: relative;
+  padding-block: clamp(64px, 8.5vw, 132px);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.roster__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.roster__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- шапка --- */
+.roster__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(20px, 4vw, 64px);
+  padding-bottom: clamp(18px, 2.2vw, 30px);
+  border-bottom: 2px solid var(--ink);
+}
+
+.roster__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0 0 clamp(10px, 1.2vw, 18px);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 58%, transparent);
+}
+
+.roster__kicker > span:first-child {
+  color: var(--red);
+}
+
+.roster__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 118px);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.roster__title-mark {
+  display: inline-block;
+  margin-left: 0.14em;
+  font-family: var(--font-body);
+  font-size: 0.3em;
+  font-weight: 400;
+  vertical-align: 0.55em;
+  color: var(--red);
+}
+
+.roster__intro {
+  max-width: 38ch;
+  margin: 0 0 4px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+  text-wrap: pretty;
+}
+
+/* --- фильтры --- */
+.roster__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  margin-block: clamp(18px, 2.4vw, 32px);
+}
+
+.roster__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.roster__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
+}
+
+.roster__chip:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.roster__chip:active {
+  transform: translateY(1px);
+}
+
+.roster__chip.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.roster__chip-count {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+}
+
+.roster__chip.is-active .roster__chip-count {
+  color: var(--acid);
+  opacity: 1;
+}
+
+.roster__count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* --- сетка --- */
+.roster__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr));
+  align-items: stretch;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+
+.roster__card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  background: var(--paper-dim);
+  border: 2px solid var(--ink);
+  outline-offset: 4px;
+  transition: transform var(--dur-2) var(--ease-punch),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.roster__card[hidden] {
+  display: none;
+}
+
+.roster__card:hover,
+.roster__card:focus-within {
+  z-index: 2;
+  transform: translate(-3px, -6px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.roster__card:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+.roster__card.is-in {
+  animation: roster-in var(--dur-3) var(--ease-out);
+}
+
+@keyframes roster-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- постер в карточке --- */
+.roster__figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper-dim);
+}
+
+.roster__figure::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 34%;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ink) 55%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.roster__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  filter: saturate(0.94) contrast(1.03);
+  transition: transform var(--dur-3) var(--ease-out),
+    filter var(--dur-3) var(--ease-out);
+}
+
+.roster__card:hover .roster__figure img,
+.roster__card:focus-within .roster__figure img {
+  transform: scale(1.045);
+  filter: saturate(1.04) contrast(1.05);
+}
+
+.roster__number,
+.roster__role {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.roster__number {
+  left: 10px;
+  padding: 4px 6px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.roster__role {
+  right: 10px;
+  padding: 5px 8px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.roster__latin {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  padding: 8px 10px 7px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-latin);
+  font-size: clamp(17px, 1.6vw, 23px);
+  line-height: 1;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.roster__spot {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--accent, var(--cyan)) 30%, transparent),
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .roster__card:hover .roster__spot,
+  .roster__card:focus-within .roster__spot {
+    opacity: 1;
+  }
+}
+
+/* --- тело карточки --- */
+.roster__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  padding: clamp(12px, 1.2vw, 17px);
+}
+
+.roster__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.35vw, 21px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.roster__technique {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45em;
+  margin: 0 0 3px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+
+.roster__technique > span {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+/* --- статы --- */
+.roster__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: auto 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  list-style: none;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.stat__label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 58%, transparent);
+}
+
+.stat__value {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink);
+}
+
+.stat__track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 7px;
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--ink) 18%, transparent) 0 calc(10% - 2px),
+    transparent calc(10% - 2px) 10%
+  );
+}
+
+.stat__fill {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(var(--v, 0));
+  transform-origin: 0 50%;
+  background: var(--accent, var(--red));
+  transition: transform 0.55s var(--ease-punch);
+}
+
+.stat:nth-child(2) .stat__fill {
+  transition-delay: 55ms;
+}
+
+.stat:nth-child(3) .stat__fill {
+  transition-delay: 110ms;
+}
+
+/* на устройствах с hover полоски «проявляются» при наведении и с клавиатуры */
+@media (hover: hover) and (pointer: fine) {
+  .roster__card .stat__fill {
+    transform: scaleX(0);
+  }
+
+  .roster__card:hover .stat__fill,
+  .roster__card:focus-within .stat__fill {
+    transform: scaleX(var(--v, 0));
+  }
+}
+
+/* --- акценты из данных --- */
+.roster__card[data-accent="blue"] {
+  --accent: var(--blue);
+}
+
+.roster__card[data-accent="red"] {
+  --accent: var(--red);
+}
+
+.roster__card[data-accent="mustard"] {
+  --accent: var(--mustard);
+}
+
+.roster__card[data-accent="acid"] {
+  --accent: var(--acid);
+}
+
+/* --- антагонист: отдельная красная плашка --- */
+.roster__card[data-role~="antagonist"] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.roster__card[data-role~="antagonist"] .roster__body {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.roster__card[data-role~="antagonist"] .roster__role {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.roster__card[data-role~="antagonist"] .roster__name {
+  color: var(--paper);
+}
+
+.roster__card[data-role~="antagonist"] .roster__technique {
+  color: color-mix(in srgb, var(--paper) 84%, transparent);
+}
+
+.roster__card[data-role~="antagonist"] .roster__technique > span {
+  color: var(--acid);
+}
+
+.roster__card[data-role~="antagonist"] .roster__stats {
+  border-top-color: color-mix(in srgb, var(--paper) 26%, transparent);
+}
+
+.roster__card[data-role~="antagonist"] .stat__label {
+  color: color-mix(in srgb, var(--paper) 68%, transparent);
+}
+
+.roster__card[data-role~="antagonist"] .stat__value {
+  color: var(--paper);
+}
+
+.roster__card[data-role~="antagonist"] .stat__track {
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--paper) 26%, transparent) 0 calc(10% - 2px),
+    transparent calc(10% - 2px) 10%
+  );
+}
+
+.roster__card[data-role~="antagonist"] .stat__fill {
+  background: var(--acid);
+}
+
+/* --- мобильная подсказка свайпа --- */
+.roster__swipe {
+  display: none;
+}
+
+/* --- планшет --- */
+@media (max-width: 1023px) {
+  .roster__head {
+    align-items: flex-start;
+  }
+
+  .roster__intro {
+    max-width: 32ch;
+    font-size: 14px;
+  }
+}
+
+/* --- мобильный горизонтальный скролл --- */
+@media (max-width: 760px) {
+  .roster__head {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .roster__title {
+    font-size: clamp(48px, 15vw, 96px);
+  }
+
+  .roster__intro {
+    max-width: 46ch;
+    margin-bottom: 0;
+  }
+
+  .roster__controls {
+    align-items: flex-start;
+    margin-block: 16px 18px;
+  }
+
+  .roster__count {
+    order: 3;
+    width: 100%;
+  }
+
+  .roster__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 238px;
+    gap: 14px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ink) 40%, transparent) transparent;
+  }
+
+  .roster__card {
+    scroll-snap-align: start;
+  }
+
+  .roster__card:hover,
+  .roster__card:focus-within {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .roster__swipe {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6em;
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--ink) 52%, transparent);
+  }
+
+  .roster__swipe > span {
+    color: var(--red);
+    font-size: 14px;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .roster__chip {
+    padding: 6px 10px;
+    font-size: 9.5px;
+  }
+
+  .roster__grid {
+    grid-auto-columns: 224px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roster__card,
+  .roster__figure img,
+  .stat__fill {
+    transition: none;
+  }
+
+  .roster__card.is-in {
+    animation: none;
+  }
+
+  .roster__card:hover,
+  .roster__card:focus-within {
+    transform: none;
+  }
+
+  .roster__card:hover .roster__figure img,
+  .roster__card:focus-within .roster__figure img {
+    transform: none;
+  }
+}
+
+/* на бумажной плашке системный cyan-фокус плохо читается */
+.roster :focus-visible {
+  outline-color: var(--ink);
+}
+
+.roster__card:focus-visible {
+  outline-color: var(--red);
+}

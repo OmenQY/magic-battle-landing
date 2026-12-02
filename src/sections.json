@@ -1,0 +1,13 @@
+{
+  "sections": [
+    { "id": "hero", "file": "01-hero.html", "theme": "ink", "label": "01 / 09" },
+    { "id": "ticker", "file": "02-ticker.html", "theme": "ink", "label": "02 / 09" },
+    { "id": "roster", "file": "03-roster.html", "theme": "paper", "label": "03 / 09" },
+    { "id": "domain", "file": "04-domain.html", "theme": "ink", "label": "04 / 09" },
+    { "id": "techniques", "file": "05-techniques.html", "theme": "blue", "label": "05 / 09" },
+    { "id": "battle", "file": "06-battle.html", "theme": "ink", "label": "06 / 09" },
+    { "id": "story", "file": "07-story.html", "theme": "paper", "label": "07 / 09" },
+    { "id": "gallery", "file": "08-gallery.html", "theme": "ink", "label": "08 / 09" },
+    { "id": "cta", "file": "09-cta.html", "theme": "red", "label": "09 / 09" }
+  ]
+}

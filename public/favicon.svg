@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#0b0b0d"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#e2231a" stroke-width="2"/>
+  <text x="32" y="45" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#efe9dd">呪</text>
+</svg>

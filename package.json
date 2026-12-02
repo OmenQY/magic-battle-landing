@@ -1,0 +1,21 @@
+{
+  "name": "magic-battle-landing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/assemble.mjs && vite",
+    "build": "node scripts/assemble.mjs && tsc --noEmit && vite build",
+    "assemble": "node scripts/assemble.mjs",
+    "images": "node scripts/images.mjs",
+    "preview": "vite preview",
+    "check": "node scripts/check.mjs",
+    "shots": "node scripts/shoot.mjs http://localhost:5173",
+    "e2e": "node scripts/e2e.mjs http://localhost:5173",
+    "pages": "npm run build && node scripts/pages.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
+  }
+}

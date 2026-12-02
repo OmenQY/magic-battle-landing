@@ -1,0 +1,193 @@
+<!-- 05-techniques: четыре техники из data/characters.json. Аккордеон работает и без JS (панели раскрыты). -->
+<section class="section techniques" id="techniques" aria-labelledby="techniques-title">
+  <span class="techniques__glyph" aria-hidden="true" lang="ja">術</span>
+  <span class="techniques__index" aria-hidden="true">05</span>
+
+  <div class="container techniques__inner">
+    <header class="techniques__head">
+      <div class="techniques__head-main">
+        <p class="techniques__kicker">
+          <span class="techniques__kicker-dot" aria-hidden="true"></span>05 / Техники
+        </p>
+        <h2 class="techniques__title" id="techniques-title">Техники</h2>
+        <p class="techniques__lead">
+          Четыре техники, одна шкала энергии. Выбери, чем бить, — и следи за ценой: CE не бесконечна.
+        </p>
+      </div>
+      <p class="techniques__note">
+        <span class="techniques__note-value">100 CE</span> на бой. Кулак возвращает <span class="techniques__note-value">8 CE</span>.
+      </p>
+    </header>
+
+    <div class="techniques__grid" data-reveal-group>
+      <article class="tech-card" data-tech="red" data-reveal>
+        <span class="tech-card__stripe" aria-hidden="true"></span>
+        <div class="tech-card__top">
+          <span class="tech-card__index" aria-hidden="true">01</span>
+          <span class="tech-card__sigil" lang="ja" aria-hidden="true">赤</span>
+        </div>
+        <h3 class="tech-card__title">
+          <button
+            class="tech-card__toggle"
+            id="tech-toggle-red"
+            type="button"
+            aria-expanded="true"
+            aria-controls="tech-panel-red"
+            data-tech-toggle
+          >
+            <span class="tech-card__name">Красный</span>
+            <span class="tech-card__chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <p class="tech-card__teaser">
+          <span data-tech-damage>18–26</span> урона · <span data-tech-cost>20</span> CE
+        </p>
+        <div class="tech-card__panel" id="tech-panel-red" role="region" aria-labelledby="tech-toggle-red">
+          <dl class="tech-card__stats">
+            <div class="tech-card__stat">
+              <dt>Урон</dt>
+              <dd data-tech-damage>18–26</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Цена</dt>
+              <dd><span data-tech-cost>20</span> CE</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Раунд</dt>
+              <dd data-tech-round>с 1-го</dd>
+            </div>
+          </dl>
+          <p class="tech-card__note" data-tech-note>Отбрасывает. В третьем раунде +10% к урону.</p>
+          <button class="tech-card__pick" type="button" data-tech-pick="red">Выбрать для дуэли</button>
+        </div>
+      </article>
+
+      <article class="tech-card" data-tech="blue" data-reveal>
+        <span class="tech-card__stripe" aria-hidden="true"></span>
+        <div class="tech-card__top">
+          <span class="tech-card__index" aria-hidden="true">02</span>
+          <span class="tech-card__sigil" lang="ja" aria-hidden="true">青</span>
+        </div>
+        <h3 class="tech-card__title">
+          <button
+            class="tech-card__toggle"
+            id="tech-toggle-blue"
+            type="button"
+            aria-expanded="true"
+            aria-controls="tech-panel-blue"
+            data-tech-toggle
+          >
+            <span class="tech-card__name">Синий</span>
+            <span class="tech-card__chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <p class="tech-card__teaser">
+          <span data-tech-damage>12–18</span> урона · <span data-tech-cost>12</span> CE
+        </p>
+        <div class="tech-card__panel" id="tech-panel-blue" role="region" aria-labelledby="tech-toggle-blue">
+          <dl class="tech-card__stats">
+            <div class="tech-card__stat">
+              <dt>Урон</dt>
+              <dd data-tech-damage>12–18</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Цена</dt>
+              <dd><span data-tech-cost>12</span> CE</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Раунд</dt>
+              <dd data-tech-round>с 1-го</dd>
+            </div>
+          </dl>
+          <p class="tech-card__note" data-tech-note>Притягивает и не промахивается.</p>
+          <button class="tech-card__pick" type="button" data-tech-pick="blue">Выбрать для дуэли</button>
+        </div>
+      </article>
+
+      <article class="tech-card tech-card--locked" data-tech="purple" data-reveal>
+        <span class="tech-card__stripe" aria-hidden="true"></span>
+        <div class="tech-card__top">
+          <span class="tech-card__index" aria-hidden="true">03</span>
+          <span class="tech-card__sigil" lang="ja" aria-hidden="true">紫</span>
+          <span class="tech-card__badge">со 2 раунда</span>
+        </div>
+        <h3 class="tech-card__title">
+          <button
+            class="tech-card__toggle"
+            id="tech-toggle-purple"
+            type="button"
+            aria-expanded="true"
+            aria-controls="tech-panel-purple"
+            data-tech-toggle
+          >
+            <span class="tech-card__name">Фиолетовый</span>
+            <span class="tech-card__chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <p class="tech-card__teaser">
+          <span data-tech-damage>34–44</span> урона · <span data-tech-cost>40</span> CE
+        </p>
+        <div class="tech-card__panel" id="tech-panel-purple" role="region" aria-labelledby="tech-toggle-purple">
+          <dl class="tech-card__stats">
+            <div class="tech-card__stat">
+              <dt>Урон</dt>
+              <dd data-tech-damage>34–44</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Цена</dt>
+              <dd><span data-tech-cost>40</span> CE</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Раунд</dt>
+              <dd data-tech-round>со 2-го</dd>
+            </div>
+          </dl>
+          <p class="tech-card__note" data-tech-note>Только со второго раунда. Смешивает два цвета.</p>
+          <button class="tech-card__pick" type="button" data-tech-pick="purple">Выбрать для дуэли</button>
+        </div>
+      </article>
+
+      <article class="tech-card" data-tech="fist" data-reveal>
+        <span class="tech-card__stripe" aria-hidden="true"></span>
+        <div class="tech-card__top">
+          <span class="tech-card__index" aria-hidden="true">04</span>
+          <span class="tech-card__sigil" lang="ja" aria-hidden="true">拳</span>
+        </div>
+        <h3 class="tech-card__title">
+          <button
+            class="tech-card__toggle"
+            id="tech-toggle-fist"
+            type="button"
+            aria-expanded="true"
+            aria-controls="tech-panel-fist"
+            data-tech-toggle
+          >
+            <span class="tech-card__name">Кулак</span>
+            <span class="tech-card__chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <p class="tech-card__teaser">
+          <span data-tech-damage>10–16</span> урона · <span data-tech-cost>0</span> CE
+        </p>
+        <div class="tech-card__panel" id="tech-panel-fist" role="region" aria-labelledby="tech-toggle-fist">
+          <dl class="tech-card__stats">
+            <div class="tech-card__stat">
+              <dt>Урон</dt>
+              <dd data-tech-damage>10–16</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Цена</dt>
+              <dd><span data-tech-cost>0</span> CE</dd>
+            </div>
+            <div class="tech-card__stat">
+              <dt>Раунд</dt>
+              <dd data-tech-round>с 1-го</dd>
+            </div>
+          </dl>
+          <p class="tech-card__note" data-tech-note>Бесплатно и восстанавливает 8 проклятой энергии.</p>
+          <button class="tech-card__pick" type="button" data-tech-pick="fist">Выбрать для дуэли</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

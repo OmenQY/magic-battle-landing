@@ -1,0 +1,93 @@
+/* ============================================================
+   02-ticker — красная лента-манифест.
+   Две одинаковые копии трека, сдвиг на -50%, пауза при hover
+   и когда секция вне вьюпорта (класс .is-paused из ticker.ts).
+   ============================================================ */
+
+.ticker {
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  border-block: 2px solid var(--ink);
+  background: var(--red);
+  color: var(--paper);
+}
+
+.ticker__bar {
+  display: flex;
+  overflow: hidden;
+  padding-block: clamp(12px, 1.7vw, 20px);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll var(--ticker-duration, 32s) linear infinite;
+  will-change: transform;
+}
+
+.ticker:hover .ticker__track,
+.ticker:focus-within .ticker__track,
+.ticker.is-paused .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 40px);
+  padding-right: clamp(18px, 2.6vw, 40px);
+}
+
+.ticker__item {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3.4vw, 52px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker__item--outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--paper);
+}
+
+@supports not (-webkit-text-stroke: 1px red) {
+  .ticker__item--outline {
+    color: var(--paper);
+    opacity: 0.62;
+  }
+}
+
+.ticker__star {
+  flex: none;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.8vw, 26px);
+  line-height: 1;
+  color: var(--acid);
+}
+
+@keyframes ticker-scroll {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
+    transform: none;
+  }
+
+  .ticker__bar {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ticker__bar::-webkit-scrollbar {
+    display: none;
+  }
+}
